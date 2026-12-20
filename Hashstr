@@ -1,0 +1,71 @@
+struct Fenwick{
+    int n;
+    vector<ll>tree;
+    ll m;
+    Fenwick(int _n,ll _m){
+        n=_n,m=_m;
+        tree.assign(n+3,0);
+    }
+    void Add(int pos,ll val){
+        ++pos;
+        while(pos<=n){
+            tree[pos]+=val;
+            tree[pos]%=m;
+            pos+=pos&-pos;
+        }
+    }
+    ll Sum(int pos){
+        ++pos;
+        ll res=0;
+        while(pos){
+            res+=tree[pos];
+            res%=m;
+            pos-=pos&-pos;
+        }
+        return res;
+    }
+    ll Sum(int l,int r){
+        return ((Sum(r)-Sum(l-1))%m+m)%m;
+    }
+};
+struct Hashstr{
+    vector<ll>MOD={1000000007,998244353,1000000009};
+    vector<ll>BASE={131,137,10007};
+    vector<Fenwick>trees;
+    vector<vector<ll>>pw;
+    int n;
+    Hashstr(string s,int m){
+        n=sz(s);
+        pw.assign(m,vector<ll>(n+1,1));
+        for(int i=0;i<m;++i){
+            for(int j=1;j<=n;++j){
+                pw[i][j]=pw[i][j-1]*BASE[i]%MOD[i];
+            }
+        }
+        for(int i=0;i<m;++i){
+            trees.pb(Fenwick(n,MOD[i]));
+        }
+        for(int i=0;i<m;++i){
+          for(int j=0;j<n;++j){
+            ll num=s[j]-'0'+1;
+            num=num*pw[i][j]%MOD[i];
+            trees[i].Add(j,num);
+          }
+        }
+    }
+    vector<ll> Get(int l,int r){
+        vector<ll>res;
+        for(int i=0;i<sz(trees);++i){
+            ll val=trees[i].Sum(l,r);
+            val=val*pw[i][n-l]%MOD[i];
+            res.pb(val);
+        }
+        return res;
+    }
+    vector<ll> Join(vector<ll> a,const vector<ll>& b,int lenA){
+        for(int i=0;i<sz(trees);++i){
+            a[i]=(a[i]+b[i]*pw[i][lenA])%MOD[i];
+        }
+        return a;
+    }
+};
