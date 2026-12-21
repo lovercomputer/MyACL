@@ -1,3 +1,4 @@
+//source:https://github.com/lovercomputer/MyACL/blob/38276cfec2efa1e87563dfdf69a539c63be7c1d2/AC_auto.cpp
 struct AC_auto{
     struct node{
         int ch[26]={0};
