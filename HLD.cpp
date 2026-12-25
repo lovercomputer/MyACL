@@ -1,3 +1,4 @@
+//source: https://github.com/lovercomputer/MyACL/blob/5d5526df33d5d1155e723ddf8eaed55d4319198f/HLD.cpp
 struct HLD{
     vector<int>par,son,siz,dep,top,dfn,rev;
     int timer=0;
@@ -37,4 +38,4 @@ struct HLD{
             dfs2(v,g);
         }
     }
-};y
+};
